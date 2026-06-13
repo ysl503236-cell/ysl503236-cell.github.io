@@ -1,0 +1,63 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #fcf9f8;
+    color: #1c1b1b;
+    font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  .material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    vertical-align: middle;
+  }
+}
+
+@layer components {
+  /* Project / Vibe card hover: lavender left border */
+  .project-card {
+    transition: all 0.3s ease-in-out;
+    border-left: 4px solid transparent;
+  }
+
+  .project-card:hover {
+    border-left-color: #c8b4e8;
+    padding-left: 28px;
+  }
+
+  .vibe-card {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border-left: 4px solid transparent;
+  }
+
+  .vibe-card:hover {
+    border-left-color: #c8b4e8;
+    padding-left: 28px;
+    transform: translateX(4px);
+  }
+
+  /* Dashed circle border (Contact avatar) */
+  .dashed-circle {
+    background-image: url("data:image/svg+xml,%3csvg width='100%25' height='100%25' xmlns='http://www.w3.org/2000/svg'%3e%3crect width='100%25' height='100%25' fill='none' rx='100' ry='100' stroke='%23D1D1D1' stroke-width='1' stroke-dasharray='8%2c 8' stroke-dashoffset='0' stroke-linecap='square'/%3e%3c/svg%3e");
+    border-radius: 100%;
+  }
+
+  /* Skill badge pill */
+  .skill-badge {
+    @apply border border-primary-container px-4 py-2 rounded-full text-primary text-label-md 
+           transition-all hover:bg-primary-container hover:text-on-primary-container;
+  }
+}
